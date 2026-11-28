@@ -115,3 +115,25 @@ Debian/Ubuntu: `sudo apt install build-essential cmake qt6-base-dev libqt6opengl
 - To use more of the game's own textures and material scripts, add the Rigs of Rods content folder under **View → Manage meshes → search paths**; materials and textures are looked up there too.
 - Rigs of Rods is a trademark of its authors; NB Editor is an independent tool.
 - The source code of NB Editor is MIT licensed, see `LICENSE`.
+
+## Licensing
+
+NB Editor source code is licensed under the MIT License.
+See [LICENSE](LICENSE).
+
+### Third-party assets
+
+The files in `resources/gametextures/` are original
+Rigs of Rods game textures, redistributed without modification.
+
+Source:
+https://github.com/RigsOfRods/rigs-of-rods/tree/master/resources/textures
+
+These assets are excluded from the MIT License and remain
+under their original license (GPL-3.0-or-later).
+
+All other assets loaded from external Rigs of Rods content
+packages retain their respective licenses.
+
+NB Editor is an independent project and is not affiliated
+with or endorsed by the Rigs of Rods developers.
