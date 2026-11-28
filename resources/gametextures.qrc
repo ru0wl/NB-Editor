@@ -1,0 +1,20 @@
+<RCC>
+    <qresource prefix="/gametextures">
+        <file>gametextures/an12wheelband.dds</file>
+        <file>gametextures/an12wheelface.dds</file>
+        <file>gametextures/daffwheelface.dds</file>
+        <file>gametextures/dafrwheelface.dds</file>
+        <file>gametextures/dafwheelband.dds</file>
+        <file>gametextures/dirwheel.dds</file>
+        <file>gametextures/dodgewheelband.dds</file>
+        <file>gametextures/dodgewheelface.dds</file>
+        <file>gametextures/tatrawheelband.dds</file>
+        <file>gametextures/tatrawheelface.dds</file>
+        <file>gametextures/ttwinwheelband.dds</file>
+        <file>gametextures/ttwinwheelface.dds</file>
+        <file>gametextures/wheelband1.dds</file>
+        <file>gametextures/wheelband2.dds</file>
+        <file>gametextures/wheelface.dds</file>
+        <file>gametextures/wheelfaceb.dds</file>
+    </qresource>
+</RCC>
