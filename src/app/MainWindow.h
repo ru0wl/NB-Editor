@@ -206,6 +206,7 @@ private:
     bool navigatingToSourceLine_ = false;
     bool settingsRestored_ = false;
     bool parseRunning_ = false;
+    QString liveSnapshot_;                  // text of the live editor at the last parse
     bool parseAgain_ = false;
     QString currentPath_;
     QString savedEditorText_;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1
+- Fixed: Ctrl+Z did nothing after placing parts in the 3D view. Showing the error underlines re-highlighted lines, Qt reported that as a text change, which started a parse that cleared the undo history. Only a real change of the text starts a parse now. This also removes extra parse cycles that made typing in big files slower.
+
 ## 0.4.0 (NB Editor, formerly TruckViz)
 - Renamed to **NB Editor**. Old settings are copied on the first start.
 - Open mods (`.zip`) directly, edit several files in tabs, Save writes back into the zip; Project window.

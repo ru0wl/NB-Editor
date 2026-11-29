@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(NBEditor VERSION 0.4.0 LANGUAGES CXX)
+project(NBEditor VERSION 0.4.1 LANGUAGES CXX)
 
 include(CTest)
 set(CMAKE_CXX_STANDARD 20)

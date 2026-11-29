@@ -361,6 +361,7 @@ MainWindow::MainWindow(const QString &initialFile, QWidget *parent)
             const QSignalBlocker blocker(editor_);
             editor_->setPlainText(text);
         }
+        liveSnapshot_ = editor_->toPlainText();
         editorDirty_ = editor_->toPlainText() != savedEditorText_;
         editorHadTrailingNewline_ = editor_->toPlainText().endsWith(QLatin1Char('\n'));
         refreshAnalysis(text);
@@ -1582,8 +1583,12 @@ void MainWindow::setupEditor(CodeEditor *editor)
         const int index = tabIndexOf(editor);
         if (index < 0) return;
         if (index == liveTab_ && editor == editor_ && hasDocument_) {
-            editor_->setExtraSelections({});
+            // Re-highlighting a line (error underlines) makes Qt emit textChanged although the
+            // text is the same; that must not start a parse or wipe the undo history.
             const QString currentText = editor_->toPlainText();
+            if (currentText == liveSnapshot_) return;
+            liveSnapshot_ = currentText;
+            editor_->setExtraSelections({});
             editorDirty_ = currentText != savedEditorText_;
             editorHadTrailingNewline_ = currentText.endsWith(QLatin1Char('\n'));
             updateWindowTitle();
@@ -1677,6 +1682,7 @@ void MainWindow::makeLive(int index)
     savedEditorText_ = tab.savedText;
     editorDirty_ = tab.dirty;
     const QString text = editor_->toPlainText();
+    liveSnapshot_ = text;
     editorHadTrailingNewline_ = text.endsWith(QLatin1Char('\n'));
     selectedNode_.clear();
     selectedNodes_.clear();
@@ -1923,6 +1929,7 @@ void MainWindow::resetLiveDocument()
     liveTab_ = -1;
     editor_ = placeholderEditor_;
     highlighter_ = nullptr;
+    liveSnapshot_.clear();
     currentPath_.clear();
     savedEditorText_.clear();
     selectedNode_.clear();
@@ -2300,8 +2307,13 @@ void MainWindow::refreshAnalysis(const QString &text)
 void MainWindow::applyAnalysisResults(const QString &text)
 {
     if (text.trimmed().isEmpty()) analysis_.diagnostics.clear(); // nothing to report for an empty editor
-    if (highlighter_) highlighter_->setDiagnostics(analysis_.diagnostics);
-    editor_->setDiagnostics(analysis_.diagnostics);
+    {
+        const bool wasLoading = loadingEditor_;
+        loadingEditor_ = true; // underlines are formatting only, not a change of the text
+        if (highlighter_) highlighter_->setDiagnostics(analysis_.diagnostics);
+        editor_->setDiagnostics(analysis_.diagnostics);
+        loadingEditor_ = wasLoading;
+    }
     updateProblems();
     groups_ = ror::parseGroups(stdString(text));
     groupsPanel_->setGroups(groups_);
@@ -2498,6 +2510,7 @@ void MainWindow::applySourceTextCommand(const QString &text, const QStringList &
         editor_->setPlainText(text);
         editor_->setExtraSelections({});
     }
+    liveSnapshot_ = editor_->toPlainText();
     editor_->refreshAfterReload();
     editorHadTrailingNewline_ = text.endsWith(QLatin1Char('\n'));
     editorDirty_ = text != savedEditorText_;

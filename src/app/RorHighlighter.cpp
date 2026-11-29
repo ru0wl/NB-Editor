@@ -5,6 +5,7 @@
 
 #include <QSet>
 #include <QTextBlock>
+#include <QTextCursor>
 #include <QTextCharFormat>
 #include <QTextDocument>
 
@@ -60,10 +61,14 @@ void RorHighlighter::setDiagnostics(const std::vector<ror::Diagnostic> &diagnost
         if (!next.contains(it.key())) changed.insert(it.key());
     }
     diagnostics_ = next;
+    // One edit block for all lines: a single change notification instead of one per line.
+    QTextCursor batch(document());
+    batch.beginEditBlock();
     for (int line : changed) {
         const QTextBlock block = document()->findBlockByNumber(line);
         if (block.isValid()) rehighlightBlock(block);
     }
+    batch.endEditBlock();
 }
 
 void RorHighlighter::highlightBlock(const QString &text)

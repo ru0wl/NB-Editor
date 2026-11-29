@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
     migrateOldSettings();
 
     const QString initialFile = argc > 1 ? QString::fromLocal8Bit(argv[1]) : QString();
-    qInfo().noquote() << QStringLiteral("[NB Editor] version 0.4.0, Qt %1, platform %2%3")
+    qInfo().noquote() << QStringLiteral("[NB Editor] version 0.4.1, Qt %1, platform %2%3")
         .arg(QString::fromLatin1(qVersion()), QGuiApplication::platformName(),
              nbeditor::verboseLogging() ? QStringLiteral(", verbose log") : QStringLiteral(" (NB_EDITOR_VERBOSE=1 for details)"));
     nbeditor::MainWindow window(initialFile);
